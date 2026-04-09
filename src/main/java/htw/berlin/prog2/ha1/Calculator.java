@@ -6,6 +6,7 @@ package htw.berlin.prog2.ha1;
  * Memory-Funktionen) und dessen Bildschirm bis zu zehn Ziffern plus einem
  * Dezimaltrennzeichen darstellen kann. Enthält mit Absicht noch diverse Bugs
  * oder unvollständige Funktionen.
+ * Abgabe von Toghrul Abbasov, Matrikelnummer 601700, am 09.04.2026
  */
 public class Calculator {
 
@@ -66,10 +67,12 @@ public class Calculator {
      * passenden Operationsmodus versetzt. Beim zweiten Drücken nach Eingabe
      * einer weiteren Zahl wird direkt des aktuelle Zwischenergebnis auf dem
      * Bildschirm angezeigt. Falls hierbei eine Division durch Null auftritt,
-     * wird "Error" angezeigt.
+     * wird "Error" angezeigt. Empfängt den Wert einer gedrückten binären Operationstaste...
+     * UPDATE: Führt nun automatisch eine Zwischenrechnung aus, 
+     * wenn bereits eine Operation aktiv ist.
      *
      * @param operation "+" für Addition, "-" für Substraktion, "x" für
-     * Multiplikation, "/" für Division
+     * Multiplikation, "/" für Division 
      */
     public void pressBinaryOperationKey(String operation) {
 
