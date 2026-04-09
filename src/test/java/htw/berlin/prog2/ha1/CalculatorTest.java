@@ -90,5 +90,35 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
-}
+}   @Test
+    @DisplayName("should display result after adding two negative multi-digit numbers")
+    void testNegativeAddition() {
+        Calculator calc = new Calculator();
+
+        calc.pressUnaryOperationKey("-");
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("+");
+        calc.pressUnaryOperationKey("-");
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+
+        String expected = "-40";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    //Mit der Hilfe von Marvin Kühne gelöst :)
+    @Test
+    @DisplayName("should check if clear button was pressed either once or twice.")
+    void testClearkey() {
+        Calculator calc = new Calculator();
+
+        int count = 0;
+        if(count == 1){
+            
+        }
+    }
 
