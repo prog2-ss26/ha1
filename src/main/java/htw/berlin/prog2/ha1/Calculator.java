@@ -9,10 +9,10 @@ package htw.berlin.prog2.ha1;
 public class Calculator {
 
     private String screen = "0";
-
     private double latestValue;
-
     private String latestOperation = "";
+    private double latestOperand;
+    private boolean lastInputWasEquals = false;
 
     /**
      * @return den aktuellen Bildschirminhalt als String
@@ -32,8 +32,10 @@ public class Calculator {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
         if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
-
+        
         screen = screen + digit;
+
+        lastInputWasEquals = false;
     }
 
     /**
@@ -48,6 +50,7 @@ public class Calculator {
         screen = "0";
         latestOperation = "";
         latestValue = 0.0;
+        lastInputWasEquals = false;
     }
 
     /**
@@ -62,6 +65,8 @@ public class Calculator {
     public void pressBinaryOperationKey(String operation)  {
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
+
+        lastInputWasEquals = false;
     }
 
     /**
@@ -84,6 +89,7 @@ public class Calculator {
         if(screen.equals("NaN")) screen = "Error";
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
 
+        lastInputWasEquals = false;
     }
 
     /**
@@ -95,6 +101,8 @@ public class Calculator {
      */
     public void pressDotKey() {
         if(!screen.contains(".")) screen = screen + ".";
+
+        lastInputWasEquals = false;
     }
 
     /**
@@ -106,6 +114,8 @@ public class Calculator {
      */
     public void pressNegativeKey() {
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
+
+        lastInputWasEquals = false;
     }
 
     /**
@@ -118,16 +128,33 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
+        if(latestOperation.isEmpty()) return;
+        
+        double leftValue;
+        double rightValue;
+
+        if (!lastInputWasEquals) {
+            leftValue = latestValue;
+            rightValue = Double.parseDouble(screen);
+            latestOperand = rightValue;
+        } 
+        else {
+            leftValue = Double.parseDouble(screen);
+            rightValue = latestOperand;
+            }
+
         var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
+            case "+" -> leftValue + rightValue;
+            case "-" -> leftValue - rightValue;
+            case "x" -> leftValue * rightValue;
+            case "/" -> leftValue / rightValue;
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+
+        lastInputWasEquals = true;
     }
 }
