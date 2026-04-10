@@ -50,6 +50,15 @@ public class Calculator {
         latestValue = 0.0;
     }
 
+    //Mit hilfe von Marvin Kühne :)
+    public double value(){
+        return latestValue;
+    }
+
+    public String operation(){
+        return latestOperation;
+    }
+
     /**
      * Empfängt den Wert einer gedrückten binären Operationstaste, also eine der vier Operationen
      * Addition, Substraktion, Division, oder Multiplikation, welche zwei Operanden benötigen.
