@@ -157,6 +157,9 @@ public class Calculator {
      * Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
+        if (latestOperation.isEmpty()) {
+            return;
+        }
 
         double leftValue;
         double rightValue;
