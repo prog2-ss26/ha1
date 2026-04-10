@@ -88,7 +88,7 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-
+// HA TEIL1
     @Test
     @DisplayName("should display result after subtracting two positive multi-digit numbers")
     void testPositiveSubtraction() {
@@ -107,7 +107,44 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-    //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should display 0 when drawing the square root")
+    void testSquareRootOfZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(0);
+        calc.pressNegativeKey();
+        calc.pressUnaryOperationKey("√");
+
+        String expected = "0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    //Fehler später beheben
+    @Test
+    @DisplayName("should not allow appending digits to a result without clearing")
+    void testDigitAppendToResult() {
+        Calculator calc = new Calculator();
+
+        // Rechnung: 5 + 5 = 10
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey(); // Bildschirm zeigt "10"
+
+        // Fehler: Jetzt einfach eine "3" drücken
+        calc.pressDigitKey(3);
+
+        String actual = calc.readScreen();
+
+        // Erwartet: "3" (Rechner sollte neu anfangen)
+        // Aktuell passiert: "103" (Rechner hängt die 3 einfach an das Ergebnis an)
+        assertEquals("3", actual);
+    }
+
+
 }
 
 
