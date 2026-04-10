@@ -87,11 +87,10 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-
     //TODO hier weitere Tests erstellen
     @Test
     @DisplayName("should display percentage value")
-    void testPercentage(){
+    void testPercentage() {
         Calculator calc = new Calculator();
 
         calc.pressDigitKey(5);
@@ -106,7 +105,7 @@ class CalculatorTest {
 
     @Test
     @DisplayName("should use the same operation if the equal key was pressed and no other operator was entered since the last calculation")
-    void testRepeatEqual(){
+    void testRepeatEqual() {
 
         Calculator calc = new Calculator();
 
@@ -122,5 +121,17 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-}
+    @Test
+    @DisplayName("should do nothing when equals is pressed without previous operation")
+    void testEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(9);
+        calc.pressEqualsKey();
+
+        String expected = "9";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+}
