@@ -88,7 +88,80 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    @DisplayName("should keep operator and first number to finish calculation")
+    void testClearOnce() {
+        Calculator calc = new Calculator();
 
-    //TODO hier weitere Tests erstellen
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressClearKey();
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "6";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should switch 1 to negative and back to positive")
+    void testNegativeKey(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressNegativeKey();
+
+        String expectedOne = "-1";
+        String actualOne = calc.readScreen();
+
+        calc.pressNegativeKey();
+        String expectedTwo = "1";
+        String actualTwo = calc.readScreen();
+
+        assertEquals(expectedOne, actualOne);
+        assertEquals(expectedTwo, actualTwo);
+    }
+
+    @Test
+    @DisplayName("should display the interim result on the screen when pressing a different binary operator")
+    void testInterimResult(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
+
+        String expected = "37.0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should allow the next number to start or be the same as the first")
+    void testSameStart(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "27";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    // TODO: Test for mix of Operators Unary -> Binary and Binary -> Unary
+
+    // TODO: Test for changing operators
 }
 

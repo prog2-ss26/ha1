@@ -10,7 +10,11 @@ public class Calculator {
 
     private String screen = "0";
 
-    private double latestValue;
+    private double[] values = new double[2];
+
+    private boolean first = true;
+    private boolean newNumber = true;
+    int countClears = 0;
 
     private String latestOperation = "";
 
@@ -31,7 +35,10 @@ public class Calculator {
     public void pressDigitKey(int digit) {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
-        if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
+        if(screen.equals("0") || newNumber) {
+            screen = "";
+            newNumber = false;
+        }
 
         screen = screen + digit;
     }
@@ -45,23 +52,74 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        int clears = countClears;
+        
+        switch (clears) {
+            case 0:
+                if(first) {
+                    screen = "0";
+                    break;
+                } else {
+                    screen = "0";
+                    countClears++;
+                    break;
+                }
+            case 1:
+                latestOperation = "";
+                first = true;
+                newNumber = true;
+                screen = "0";
+                break;
+        }
     }
 
     /**
      * Empfängt den Wert einer gedrückten binären Operationstaste, also eine der vier Operationen
      * Addition, Substraktion, Division, oder Multiplikation, welche zwei Operanden benötigen.
-     * Beim ersten Drücken der Taste wird der Bildschirminhalt nicht verändert, sondern nur der
-     * Rechner in den passenden Operationsmodus versetzt.
-     * Beim zweiten Drücken nach Eingabe einer weiteren Zahl wird direkt des aktuelle Zwischenergebnis
-     * auf dem Bildschirm angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
-     * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
+     * Führt vor dem Zwischenspeichern des Operators einen Commit durch, um die eingegebene Zahl
+     * in den Zwischenspeicher zu speichern, bzw. vorherige Operationen abzuschließen.
+     * @param operation "+" für Addition, "-" für Substraktion, "*" für Multiplikation, "/" für Division
      */
-    public void pressBinaryOperationKey(String operation)  {
-        latestValue = Double.parseDouble(screen);
-        latestOperation = operation;
+    public void pressBinaryOperationKey(String operation)  {    
+        commit();
+        latestOperation = switch(operation) {
+            case "+" -> "+";
+            case "-" -> "-";
+            case "*" -> "*";
+            case "/" -> "/";
+            default -> throw new IllegalArgumentException();
+        };
+    }
+
+    /**
+     * Wenn der Taschenrechner aus dem Ursprungszustand einen Commit ausführt, wird die aktuelle Zahl in
+     * die Erste Zwischenspeicherposition gespeichert und der beginn einer neuen Zahl wird signalisiert.
+     * Wenn der Taschenrechner sich nicht im Ursprungszustand befindet, wird die eingegebene Zahl in der
+     * zweiten Zwischenspeicherposition gespeichert und es wird die ausgewählte Operation ausgeführt.
+     * Das Ergebnis der Operation wird dann auf die erste Position gespeichert, die zweite Position wird auf Null
+     * gestellt, es wird die erste Zwischenspeicherposition in den Screen übertragen und der Beginn einer neuen Zahl
+     * wird signalisiert.  
+     */
+    private void commit(){
+        if(first) {
+            values[0] = Double.parseDouble(readScreen());
+            values[1] = 0;
+            first = false;
+            newNumber = true;
+            return;     
+        } else values[1] = Double.parseDouble(readScreen());
+        
+        values[0] = switch(latestOperation) {
+            case "+" -> values[0] + values[1];
+            case "-" -> values[0] - values[1];
+            case "*" -> values[0] * values[1];
+            case "/" -> values[0] / values[1];
+            default -> throw new IllegalArgumentException();
+        };
+        values[1] = 0;
+
+        screen = Double.toString(values[0]);
+        newNumber = true;
     }
 
     /**
@@ -72,7 +130,6 @@ public class Calculator {
      * @param operation "√" für Quadratwurzel, "%" für Prozent, "1/x" für Inversion
      */
     public void pressUnaryOperationKey(String operation) {
-        latestValue = Double.parseDouble(screen);
         latestOperation = operation;
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
@@ -118,14 +175,8 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
-        };
-        screen = Double.toString(result);
+        commit();
+        screen = Double.toString(values[0]);
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
