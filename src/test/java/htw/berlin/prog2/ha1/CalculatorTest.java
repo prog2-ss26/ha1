@@ -92,7 +92,7 @@ class CalculatorTest {
     //TODO hier weitere Tests erstellen
     @Test
     @DisplayName("should display result after subtracting two positive multi-digit numbers")
-    void testPositiveSubtraction() {
+    void testPositiveSubtraction(){
         Calculator calc = new Calculator();
 
         calc.pressDigitKey(4);
@@ -106,6 +106,35 @@ class CalculatorTest {
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should display result after clearing and changing second digit of addition")
+    void testClearKey(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressClearKey();
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+        String expected = "9";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("")
+    void testEqualsKeyWithoutOperationBefore(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(6);
+        calc.pressEqualsKey();
+
+        assertEquals("6", calc.readScreen());
     }
 }
 
