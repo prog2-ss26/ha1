@@ -90,5 +90,25 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("should turn 1 negative and then back")
+    void testNegativeKey(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressNegativeKey();
+
+        String expectedOne = "-1";
+        String actualOne = calc.readScreen();
+
+        calc.pressNegativeKey();
+        String expectedTwo = "1";
+        String actualTwo = calc.readScreen();
+
+        assertEquals(expectedOne, actualOne);
+        assertEquals(expectedTwo, actualTwo);
+    }
+
 }
 
