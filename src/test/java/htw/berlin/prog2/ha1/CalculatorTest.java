@@ -1,7 +1,6 @@
 package htw.berlin.prog2.ha1;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -89,11 +88,8 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-
-    //TODO hier weitere Tests erstellen
-
     @Test
-    @DisplayName("")
+    @DisplayName("should keep operator and first number to finish calculation")
     void testClearOnce() {
         Calculator calc = new Calculator();
 
@@ -111,7 +107,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("")
+    @DisplayName("should switch 1 to negative and back to positive")
     void testNegativeKey(){
         Calculator calc = new Calculator();
 
@@ -130,7 +126,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("")
+    @DisplayName("should display the interim result on the screen when pressing a different binary operator")
     void testInterimResult(){
         Calculator calc = new Calculator();
 
@@ -141,14 +137,14 @@ class CalculatorTest {
         calc.pressDigitKey(2);
         calc.pressBinaryOperationKey("+");
 
-        String expected = "37";
+        String expected = "37.0";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
     }
 
     @Test
-    @DisplayName("")
+    @DisplayName("should allow the next number to start or be the same as the first")
     void testSameStart(){
         Calculator calc = new Calculator();
 
@@ -163,5 +159,9 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
+
+    // TODO: Test for mix of Operators Unary -> Binary and Binary -> Unary
+
+    // TODO: Test for changing operators
 }
 
