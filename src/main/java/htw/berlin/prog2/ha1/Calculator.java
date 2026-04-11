@@ -45,9 +45,13 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        // Teilaufgabe 3:
+        if (!screen.equals("0")) {
+            screen = "0";
+        } else {
+            latestOperation = "";
+            latestValue = 0.0;
+        }
     }
 
     /**
@@ -75,10 +79,10 @@ public class Calculator {
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
         var result = switch(operation) {
-            case "√" -> Math.sqrt(Double.parseDouble(screen));
-            case "%" -> Double.parseDouble(screen) / 100;
+            case "√" -> Math.sqrt(Double.parseDouble(screen)); // führt die mathematische Operation sqrt aus auf den geparsten Wert von der aktuellen Screenzahl
+            case "%" -> Double.parseDouble(screen) / 100; // führt die mathematische Operation modulo aus auf den geparsten Wert von der aktuellen Screenzahl
             case "1/x" -> 1 / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
+            default -> throw new IllegalArgumentException(); // Standartausgabe, wenn unäre Operation angefordert, die dieser Taschenrechner gar nicht kennt -> Fehlerausgabe
         };
         screen = Double.toString(result);
         if(screen.equals("NaN")) screen = "Error";
@@ -119,11 +123,13 @@ public class Calculator {
      */
     public void pressEqualsKey() {
         var result = switch(latestOperation) {
+            // Teilaufgabe 3:
+            case "" -> Double.parseDouble(screen);
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
             case "x" -> latestValue * Double.parseDouble(screen);
             case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
+            default -> throw new IllegalArgumentException(); // Fehlerausgabe, obwohl beim Online Taschenrechner einfach der Screen ausgegeben wird
         };
         screen = Double.toString(result);
         if(screen.equals("Infinity")) screen = "Error";
