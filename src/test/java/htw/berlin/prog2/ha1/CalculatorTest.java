@@ -90,5 +90,23 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    // Teilaufgabe 1:
+    @Test
+    @DisplayName("should display result after subtracting one multi-digit number to another")
+    void testNegativeAddition() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+
+        String expected = "10";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual); // Assertion die vergleicht, ob die erwartete Ausgabe mit der ausgabe (10) von .readScreen() übereinstimmt
+    }
 }
 
