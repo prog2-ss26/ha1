@@ -108,5 +108,38 @@ class CalculatorTest {
 
         assertEquals(expected, actual); // Assertion die vergleicht, ob die erwartete Ausgabe mit der ausgabe (10) von .readScreen() übereinstimmt
     }
+
+    // Teilaufgabe 2:
+    @Test
+    @DisplayName("should display previous input, after pressing equal")
+    void pressEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(6);
+        calc.pressEqualsKey();
+
+        String expected = "6";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should keep the current calculation after pressing clear once")
+    void pressClear() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(2);
+        calc.pressClearKey();
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "6";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
 }
 
