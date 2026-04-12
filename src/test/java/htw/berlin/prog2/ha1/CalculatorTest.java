@@ -104,5 +104,16 @@ class CalculatorTest {
 
         assertEquals("55", calc.readScreen());
     }
+    @Test
+    @DisplayName("should calculate result when a second operation key is pressed")
+    void testImmediateBinaryOperationResult() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(12);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(10);
+        calc.pressBinaryOperationKey("+");
+
+        assertEquals("22", calc.readScreen());
+    }
 }
 
