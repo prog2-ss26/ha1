@@ -14,6 +14,10 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private double latestOperand; //neu hinzugefügt
+
+    private boolean afterEquals = false; //neu hinzugefügt
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -63,6 +67,7 @@ public class Calculator {
         if (!latestOperation.isEmpty()) {
             pressEqualsKey();
         }
+        afterEquals = false; //NEU COMMIT 5
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
     }
@@ -117,20 +122,27 @@ public class Calculator {
      * Wurde zuvor eine binäre Operationstaste gedrückt und zwei Operanden eingegeben, wird das
      * Ergebnis der Operation angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
      * Wird die Taste weitere Male gedrückt (ohne andere Tasten dazwischen), so wird die letzte
-     * Operation (ggf. inklusive letztem Operand) erneut auf den aktuellen Bildschirminhalt angewandt
-     * und das Ergebnis direkt angezeigt.
+     * Operation mit demselben zweiten Operanden erneut auf das aktuelle Ergebnis angewandt,
+     * zum Beispiel ergibt 3 + 2 = 5, ein weiteres "=" ergibt 7, ein weiteres "=" ergibt 9.
      */
+
     public void pressEqualsKey() {
+        if(latestOperation.isEmpty()) return;
+
+        if(!afterEquals) latestOperand = Double.parseDouble(screen); //NEU HINZUGEFÜGT
         var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
+            case "+" -> latestValue + latestOperand;
+            case "-" -> latestValue - latestOperand;
+            case "x" -> latestValue * latestOperand;
+            case "/" -> latestValue / latestOperand;
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
         if(screen.equals("Infinity")) screen = "Error";
-        if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
+        if(screen.endsWith(".0")) screen = screen.substring(0, screen.length() - 2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+
+        latestValue = result;
+        afterEquals = true;
     }
 }
