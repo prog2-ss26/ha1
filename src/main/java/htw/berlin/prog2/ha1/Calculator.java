@@ -14,6 +14,8 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private int clearCount = 0;
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -45,9 +47,24 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(clearCount == 0){
+            screen = "0";
+            clearCount++;
+        }
+        else {
+            latestOperation = "";
+            latestValue = 0.0;
+            clearCount = 0;
+        }
+    }
+
+    //Mit hilfe von Marvin Kühne :)
+    public double value(){
+        return latestValue;
+    }
+
+    public String operation(){
+        return latestOperation;
     }
 
     /**
@@ -60,6 +77,9 @@ public class Calculator {
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
     public void pressBinaryOperationKey(String operation)  {
+        if(!latestOperation.isEmpty()){
+            pressEqualsKey();
+        }
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
     }
