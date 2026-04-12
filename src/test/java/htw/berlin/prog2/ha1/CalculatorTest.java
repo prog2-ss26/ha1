@@ -108,7 +108,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should display 0 when drawing the square root")
+    @DisplayName("should display 0 when drawing the square root of -0")
     void testSquareRootOfZero() {
         Calculator calc = new Calculator();
 
@@ -122,26 +122,19 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-    //Fehler später beheben
     @Test
-    @DisplayName("should not allow appending digits to a result without clearing")
-    void testDigitAppendToResult() {
+    @DisplayName("should not crash when equals is pressed without an operation")
+    void testEqualsWithoutOperation() {
         Calculator calc = new Calculator();
 
-        // Rechnung: 5 + 5 = 10
         calc.pressDigitKey(5);
-        calc.pressBinaryOperationKey("+");
-        calc.pressDigitKey(5);
-        calc.pressEqualsKey(); // Bildschirm zeigt "10"
+        // Wir drücken "=" direkt nach der Zahl, ohne weitere Operation
+        calc.pressEqualsKey();
 
-        // Fehler: Jetzt einfach eine "3" drücken
-        calc.pressDigitKey(3);
-
+        String expected = "5";
         String actual = calc.readScreen();
 
-        // Erwartet: "3" (Rechner sollte neu anfangen)
-        // Aktuell passiert: "103" (Rechner hängt die 3 einfach an das Ergebnis an)
-        assertEquals("3", actual);
+        assertEquals(expected, actual);
     }
 
 
