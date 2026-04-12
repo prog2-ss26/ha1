@@ -90,5 +90,55 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("should add and then remove the '-' at the beginning of the screen")
+    void testPressNegativeKeyTwice() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressNegativeKey();
+        String expected = "-3";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+
+        calc.pressNegativeKey();
+        expected = "3";
+        actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should show the result if the operation key is pressed a second time")
+    void testSecondPressOfOperationKey(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("-");
+        String expected = "7";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should clear the screen but leave the memory when pressing the C-Key only once")
+    void testPressingClearKeyOnlyOnce(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("+");
+        calc.pressClearKey();
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+        String expected = "7";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+
+    }
+
+
 }
 
