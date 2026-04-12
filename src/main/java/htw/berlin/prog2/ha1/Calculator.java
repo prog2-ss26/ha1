@@ -14,6 +14,7 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean checkClear;
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -34,6 +35,8 @@ public class Calculator {
         if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
 
         screen = screen + digit;
+
+
     }
 
     /**
@@ -45,9 +48,15 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
+        if (checkClear){
+            latestOperation = "";
+            latestValue = 0.0;
+            checkClear = false;
+        } else {
+            checkClear = true;
+        }
         screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+
     }
 
     /**
@@ -59,11 +68,35 @@ public class Calculator {
      * auf dem Bildschirm angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
-    public void pressBinaryOperationKey(String operation)  {
-        latestValue = Double.parseDouble(screen);
+    public void pressBinaryOperationKey(String operation) {
+        if (!operation.equals("+") && !operation.equals("-")
+                && !operation.equals("x") && !operation.equals("/")) {
+            throw new IllegalArgumentException();
+        }
+
+        double currentValue = Double.parseDouble(screen);
+
+        if (latestOperation.isEmpty()) {
+            latestValue = currentValue;
+        } else {
+            double result = switch (latestOperation) {
+                case "+" -> latestValue + currentValue;
+                case "-" -> latestValue - currentValue;
+                case "x" -> latestValue * currentValue;
+                case "/" -> latestValue / currentValue;
+                default -> throw new IllegalArgumentException();
+            };
+
+            screen = Double.toString(result);
+            if (screen.equals("Infinity")) screen = "Error";
+            if (screen.endsWith(".0")) screen = screen.substring(0, screen.length() - 2);
+            if (screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+
+            latestValue = result;
+        }
+
         latestOperation = operation;
     }
-
     /**
      * Empfängt den Wert einer gedrückten unären Operationstaste, also eine der drei Operationen
      * Quadratwurzel, Prozent, Inversion, welche nur einen Operanden benötigen.
