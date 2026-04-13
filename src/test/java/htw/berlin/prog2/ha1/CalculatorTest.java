@@ -89,6 +89,54 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
-}
 
+    // Teilaufgabe 1: Commit für neuer grüner Test
+    @Test
+    @DisplayName("soll das Vorzeichen einer Zahl wechseln")
+    void testNegativeToggle(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5); // 5
+        calc.pressNegativeKey(); // -5
+        calc.pressNegativeKey(); // 5
+
+        String expected = "5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
+    // Teilaufgabe 2: Commit für 2 rote Tests
+    // Test 1
+    @Test
+    @DisplayName("soll nichts tun, wenn '=' ohne vorherige Operation gedrückt wird")
+    void testEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5); // Eingabe beliebige Zahl
+        calc.pressEqualsKey(); // '=' ohne vorherige Operation
+
+        String expected = "5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    // Test 2
+    @Test
+    @DisplayName("soll Zwischenergebnis berechnen, wenn Operation zweimal gedrückt wird")
+    void testChainedOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2); //erste Zahl
+        calc.pressBinaryOperationKey("+"); // Operation speichern
+        calc.pressDigitKey(3); // zweite Zahl
+        calc.pressBinaryOperationKey("+"); // sollte 2 + 3 berechnen
+
+        String expected = "5"; // erwartetes Zwischenergebnis
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+}
