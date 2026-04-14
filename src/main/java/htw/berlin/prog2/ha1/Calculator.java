@@ -126,7 +126,7 @@ public class Calculator {
      * Beim zweimaligem Drücken, oder wenn bereits ein Trennzeichen angezeigt
      * wird, passiert nichts.
      */
-    public void pressDotKey() {
+    public void  pressDotKey() {
         if (!screen.contains(".")) {
             screen = screen + ".";
         }

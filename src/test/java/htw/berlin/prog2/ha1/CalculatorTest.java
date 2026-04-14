@@ -56,7 +56,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should display error when drawing the square root of a negative number")
+    @DisplayName("should display  error when drawing the square root of a negative number")
     void testSquareRootOfNegative() {
         Calculator calc = new Calculator();
 
@@ -88,7 +88,7 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+    // TODO hier weitere Tests erstellen !
 
 
 
@@ -124,20 +124,18 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-    @Test
-    @DisplayName("should display 2.5 when dividing 5 by 2")
-    void testDivisionWithDecimalResult() {
-        Calculator calc = new Calculator();
+@Test
+@DisplayName("should display intermediate result when chaining operations")
+void testIntermediateResult() {
+    Calculator calc = new Calculator();
+    calc.pressDigitKey(8);
+    calc.pressBinaryOperationKey("+");
+    calc.pressDigitKey(2);
+    calc.pressBinaryOperationKey("-"); // Hier müsste die Website "10" anzeigen
 
-        calc.pressDigitKey(5);
-        calc.pressBinaryOperationKey("/");
-        calc.pressDigitKey(2);
-        calc.pressEqualsKey();
+    String expected = "10";
+    String actual = calc.readScreen();
 
-        String expected = "2.5";
-        String actual = calc.readScreen();
-
-        assertEquals(expected, actual);
-    }
+    assertEquals(expected, actual);
 }
-
+}
