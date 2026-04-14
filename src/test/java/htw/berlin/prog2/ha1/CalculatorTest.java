@@ -88,7 +88,59 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    // TODO hier weitere Tests erstellen
 
-    //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("Multiplikation von zwei Zahlen funktioniert")
+    void testMultiplication() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(6);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "30";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("Funktion clearKey funktioniert")
+    void testClearKey() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(6);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(5);
+        calc.pressClearKey();
+
+        assertEquals("0", calc.readScreen());
+        assertEquals(6.0, calc.getLatestValue());
+        assertEquals("x", calc.getLatestOperation());
+
+        calc.pressClearKey();
+        assertEquals(0.0, calc.getLatestValue());
+        assertEquals("", calc.getLatestOperation());
+
+    }
+
+    @Test
+    @DisplayName("Should show result, then takes new digit for new Operations")
+    void testMarvi() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressDigitKey(6);
+        calc.pressUnaryOperationKey("√");
+        calc.pressDigitKey(9);
+
+        String expected = "9";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
 }
-
