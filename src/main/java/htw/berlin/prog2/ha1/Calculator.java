@@ -45,9 +45,13 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if (screen.equals("0")){
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+        } else {
+            screen = "0";
+        }
     }
 
     /**
@@ -83,7 +87,7 @@ public class Calculator {
         screen = Double.toString(result);
         if(screen.equals("NaN")) screen = "Error";
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
-
+        if(screen.endsWith(".0")) screen = screen.replace(".0", "");
     }
 
     /**
