@@ -113,7 +113,9 @@ class CalculatorTest {
     void testSquareRootfalse() {
         Calculator calc = new Calculator();
 
-        calc.pressDigitKey(25);
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(5);
+
         calc.pressUnaryOperationKey("√");
 
         String expected = "5";
@@ -123,31 +125,22 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should display result after getting the square root of two")
-    void testEndOfDisplay() {
+    @DisplayName("should only display the new digit after a result")
+    void testNewDigit() {
         Calculator calc = new Calculator();
 
         calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
         calc.pressDigitKey(2);
-        calc.pressDigitKey(2);
-
-        calc.pressDigitKey(2);
-        calc.pressDigitKey(2);
-        calc.pressDigitKey(2);
-
-        calc.pressDigitKey(2);
-        calc.pressDigitKey(2);
-        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
 
         calc.pressDigitKey(2);
 
+        String expected = "2";
+    String actual = calc.readScreen();
 
-        String expected = "2222222222";
-        String actual = calc.readScreen();
-
-        assertEquals(expected, actual);
-    }
-    
+    assertEquals(expected, actual);
+}
 
 }
 
