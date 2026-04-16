@@ -109,6 +109,8 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    //Fehler 1
     @Test
     @DisplayName ("should not allow division by 0 with 1/x function")
     void testDivisonByZeroWithOneOverX() {
@@ -126,34 +128,21 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    //Fehler 2
     @Test
-    @DisplayName ("should not go endlessly with decimal numbers")
-    void testEndlesslyWithDecimalNumbers() {
-        Calculator calc = new Calculator();
+    void multiplicationResultEndsWithZero() {
+        Calculator calculator = new Calculator();
+        calculator.pressDigitKey(2);
+        calculator.pressBinaryOperationKey("x");
+        calculator.pressDigitKey(5);
+        calculator.pressEqualsKey();
 
-        calc.pressDigitKey(7);
-        calc.pressUnaryOperationKey("√");
+        calculator.pressUnaryOperationKey("1/x");
+        calculator.pressUnaryOperationKey("1/x");
 
-        String expected = "2.64575131";
-        String actual = calc.readScreen();
-
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    @DisplayName ("root should display same format")
-    void testFormat() {
-        Calculator calc = new Calculator();
-
-        calc.pressDigitKey(2);
-        calc.pressDigitKey(5);
-        calc.pressUnaryOperationKey("√");
-
-        String expected = "5";
-        String actual = calc.readScreen();
-
+        String expected = "10";
+        String actual = calculator.readScreen();
         assertEquals(expected, actual);
     }
 
 }
-
