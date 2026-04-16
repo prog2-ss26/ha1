@@ -90,5 +90,62 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    //Aufgabe 1
+    @Test
+    @DisplayName("should display result after multiplying two numbers")
+    void testMultiply() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(7);
+        calc.pressEqualsKey();
+
+        String expected = "21";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+    //Aufgabe 2a
+    @Test
+    @DisplayName("should calculate correct with negative numbers")
+    void testNegativeSubstraction() {
+        Calculator calc = new Calculator();
+
+        calc.pressNegativeKey();
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+        String expected = "-5";
+
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    //Aufgabe 2b
+    @Test
+    @DisplayName("clear only current entry on first clear press")
+    void testFirstClear() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressClearKey();
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "8";
+
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
 }
 
