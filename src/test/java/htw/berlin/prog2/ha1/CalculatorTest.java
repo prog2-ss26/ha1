@@ -100,4 +100,35 @@ class CalculatorTest {
         assertEquals("3.0", calc.readScreen());
     }
 
+    @Test
+    @DisplayName("should display intermediate result when pressing binary operation key twice")
+    void testIntermediateResult() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("-"); // Hier müsste sofort "6" erscheinen
+        assertEquals("6", calc.readScreen());
+    }
+
+    @Test
+    @DisplayName("should display '0.' when dot key is pressed after an operation key")
+    void testDotAfterOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDotKey(); // Erwartung: "0." für die neue Zahl
+
+        String expected = "0.";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+}
+
+
+
+
+
 
