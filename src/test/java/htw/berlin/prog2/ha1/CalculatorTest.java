@@ -91,4 +91,13 @@ class CalculatorTest {
 
     //TODO hier weitere Tests erstellen
 }
+    @Test
+    @DisplayName("should display the square root")
+    void testSquareRootOfNine() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(9);
+        calc.pressUnaryOperationKey("√");
+        assertEquals("3.0", calc.readScreen());
+    }
+
 
