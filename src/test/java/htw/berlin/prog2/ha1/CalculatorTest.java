@@ -88,6 +88,18 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    /**
+     * Prüft, ob die Vorzeichenwechsel-Funktion eine positive Zahl korrekt negativ macht.
+     */
+    @Test
+    void shouldToggleNegativeSign(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressNegativeKey();
+        assertEquals("-5", calc.readScreen());
+    }
+
+
 
     //TODO hier weitere Tests erstellen
 }
