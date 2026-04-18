@@ -90,5 +90,69 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    /**
+     * Teilaufgabe 1: Schreiben Sie einen neuen zusätzlichen Test,
+     * der eine bisher nicht getestete Funktionalität abdeckt,
+     * die bereits funktioniert und der daher direkt grün wird.
+     */
+    @Test
+    @DisplayName("should toggle sign correctly")
+
+    void testNegativeKey() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressNegativeKey();
+
+        String expected = "-5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+
+    @Test
+    @DisplayName("should only clear screen on first press of clesr key")
+    void testClearKeyIntermediate() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(0);
+
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressClearKey();
+        calc.pressDigitKey(7);
+        calc.pressEqualsKey();
+
+
+
+        String expected = "17";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+
+    }
+    @Test
+    @DisplayName("Pressing % after entering number")
+    void procentKey() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(0);
+        calc.pressDigitKey(0);
+
+        calc.pressUnaryOperationKey("%");
+
+        String expected = "1";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+
+
+    }
+
 }
+
 
