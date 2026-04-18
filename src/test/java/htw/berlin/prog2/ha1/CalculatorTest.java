@@ -90,5 +90,75 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    //Hat er uns als Beispiel gezeigt
+    @Test
+    void testIntegerDivision(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(4);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("/");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "8";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    //Aufgabe 2b -> Test der funktioniert
+    @Test
+    @DisplayName("should display the decimal number correctly")
+    void testDecimalInput(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(8);
+        calc.pressDotKey();
+        calc.pressDigitKey(3);
+
+        String expected = "8.3";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+    //Aufgabe 2b (Fehlerkategorie 1)
+    @Test
+    @DisplayName("should calculate correct with the negative number")
+    void testNegativeSubstraction(){
+        Calculator calc = new Calculator();
+
+        calc.pressNegativeKey();
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "-5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected,actual);
+
+    }
+    //Aufgabe 2b (Fehlerkategorie 2)
+    @Test
+    @DisplayName("should add the latest value to the current result")
+    void testMultipleBinary(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+        calc.pressEqualsKey();
+
+        String expected = "13";
+        String actual = calc.readScreen();
+
+        assertEquals(expected,actual);
+
+    }
+
 }
 
