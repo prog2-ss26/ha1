@@ -126,5 +126,20 @@ class CalculatorTest {
         assertEquals(expected,actual);
     }
 
+    //3rd test: red
+    @Test
+    @DisplayName("should display error when calculating 1/0")
+    void testOneDividedByZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(0); //extra step considering screen is already 0
+        calc.pressUnaryOperationKey("1/x");
+        
+        // expected vs actual 
+        String expected = "Error";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
 }
 
