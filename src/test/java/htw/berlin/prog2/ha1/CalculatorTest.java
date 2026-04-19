@@ -90,5 +90,56 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    //1st additional test: green
+    @Test
+    @DisplayName("should display decimal when pressing percent")
+    void testPercentKey() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+        calc.pressUnaryOperationKey("%");
+        
+        // didnt have to press Equal
+        
+        //what do we expect to see?
+        String expected = "0.07";
+        String actual = calc.readScreen();
+
+        //compare
+        assertEquals(expected, actual);
+    }
+
+    //2nd additional test: red
+
+    @Test
+    @DisplayName("should do nothing when pressing equal with no operation")
+    void testEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+    
+        //expected vs actual
+        String expected = "5";
+        String actual = calc.readScreen();
+        assertEquals(expected,actual);
+    }
+
+    //3rd additional test: red
+    @Test
+    @DisplayName("should display error when calculating 1/x with 0")
+    void testOneDividedByZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(0); //extra step considering screen is already 0
+        calc.pressUnaryOperationKey("1/x");
+        
+        // expected vs actual 
+        String expected = "Error";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
 }
 
