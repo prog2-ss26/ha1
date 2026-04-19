@@ -126,9 +126,9 @@ class CalculatorTest {
         assertEquals(expected,actual);
     }
 
-    //3rd test: red
+    //3rd additional test: red
     @Test
-    @DisplayName("should display error when calculating 1/0")
+    @DisplayName("should display error when calculating 1/x with 0")
     void testOneDividedByZero() {
         Calculator calc = new Calculator();
 
