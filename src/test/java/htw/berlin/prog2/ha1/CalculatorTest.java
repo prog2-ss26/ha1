@@ -90,5 +90,25 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    //1st additional test: green
+    @Test
+    @DisplayName("should display decimal when pressing percent")
+    void testPercentKey() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+        calc.pressUnaryOperationKey("%");
+        
+        // didnt have to press Equal
+        
+        //what do we expect to see?
+        String expected = "0.07";
+        String actual = calc.readScreen();
+
+        //compare
+        assertEquals(expected, actual);
+    }
+
 }
 
