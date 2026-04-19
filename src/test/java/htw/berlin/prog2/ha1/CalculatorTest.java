@@ -110,5 +110,21 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    //2nd additional test: red
+
+    @Test
+    @DisplayName("should do nothing when pressing equal with no operation")
+    void testEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+    
+        //expected vs actual
+        String expected = "5";
+        String actual = calc.readScreen();
+        assertEquals(expected,actual);
+    }
+
 }
 
