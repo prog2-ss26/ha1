@@ -90,5 +90,59 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    // Für den grünen Test
+    @Test
+    @DisplayName ("should display result after substracting two positive nummbers")
+    void testSubstracting() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(9);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "4";
+        String actual = calc.readScreen();
+
+        assertEquals(expected,actual);
+    }
+
+    //roten Tests ab hier
+    @Test
+    @DisplayName("should display result of substraction of a negative number ")
+    void testSubstractionNegativeNumber() {
+        Calculator calc = new Calculator();
+
+        calc.pressNegativeKey();
+        calc.pressDigitKey(9);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "-14";
+        String actual = calc.readScreen();
+
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    @DisplayName("should display the last value of binary operation after entering Clear key")
+    void testClearKey() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("/");
+        calc.pressDigitKey(6);
+        calc.pressBinaryOperationKey("-");
+        calc.pressClearKey();
+
+        String expected = "4";
+        String actual = calc.readScreen();
+        assertEquals(expected,actual);
+
+    }
+
 }
 

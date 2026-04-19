@@ -31,9 +31,15 @@ public class Calculator {
     public void pressDigitKey(int digit) {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
-        if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
+        // 1.Roten Test Bugfix
+        if(screen.equals("-0")) {
+            screen = "-";
+        } else if(screen.equals("0") || latestValue == Double.parseDouble(screen)) {
+            screen = "";
+        }
 
         screen = screen + digit;
+
     }
 
     /**
@@ -45,9 +51,11 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
+
+      //Bugfix 2
         latestOperation = "";
         latestValue = 0.0;
+
     }
 
     /**
@@ -60,6 +68,8 @@ public class Calculator {
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
     public void pressBinaryOperationKey(String operation)  {
+        //Bugfix 2
+        if (!latestOperation.equals("")) pressEqualsKey(); //speichern Zwischenergebnis
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
     }
