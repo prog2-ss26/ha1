@@ -14,6 +14,10 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private double latestOperand;
+
+    private boolean equalsPressedLast = false;
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -31,7 +35,10 @@ public class Calculator {
     public void pressDigitKey(int digit) {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
-        if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
+        if(screen.equals("0") || latestValue == Double.parseDouble(screen) || equalsPressedLast) {
+            screen = "";
+            equalsPressedLast = false;
+        }
 
         screen = screen + digit;
     }
@@ -62,6 +69,7 @@ public class Calculator {
     public void pressBinaryOperationKey(String operation)  {
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
+        equalsPressedLast = false;
     }
 
     /**
@@ -118,16 +126,29 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
+        double rightOperand;
+
+        if(equalsPressedLast) {
+            rightOperand = latestOperand;
+        } else {
+            rightOperand = Double.parseDouble(screen);
+            latestOperand = rightOperand;
+        }
+
         var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
+            case "+" -> latestValue + rightOperand;
+            case "-" -> latestValue - rightOperand;
+            case "x" -> latestValue * rightOperand;
+            case "/" -> latestValue / rightOperand;
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+
+        latestValue = result;
+
+        equalsPressedLast = true;
     }
 }
