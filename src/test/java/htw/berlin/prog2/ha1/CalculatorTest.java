@@ -90,5 +90,50 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should calculate percent correctly")
+    void testPercent() {
+    Calculator calc = new Calculator();
+
+    calc.pressDigitKey(5);
+    calc.pressDigitKey(0);
+    calc.pressUnaryOperationKey("%");
+
+    String expected = "0.5";
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual);
+
 }
 
+@Test
+@DisplayName("should do nothing when equals is pressed without operation")
+void testEqualsWithoutOperation() {
+    Calculator calc = new Calculator();
+
+    calc.pressDigitKey(7);
+    calc.pressEqualsKey();
+
+    String expected = "7";
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual);
+}
+
+
+@Test
+@DisplayName("should display intermediate result after pressing second binary operation")
+void testSecondBinaryOperationShowsIntermediateResult() {
+    Calculator calc = new Calculator();
+
+    calc.pressDigitKey(2);
+    calc.pressBinaryOperationKey("+");
+    calc.pressDigitKey(3);
+    calc.pressBinaryOperationKey("+");
+
+    String expected = "5";
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual);
+}
+}
