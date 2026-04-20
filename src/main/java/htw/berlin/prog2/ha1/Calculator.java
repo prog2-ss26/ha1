@@ -110,6 +110,8 @@ public class Calculator {
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
     public void pressNegativeKey() {
+        if (screen.equals("0")) return;
+        if (screen.equals("Error")) return;
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
     }
 
@@ -129,10 +131,10 @@ public class Calculator {
         lastSecondOperand = secondOperand;
 
         var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
+            case "+" -> latestValue + secondOperand;
+            case "-" -> latestValue - secondOperand;
+            case "x" -> latestValue * secondOperand;
+            case "/" -> latestValue / secondOperand;
             default -> throw new IllegalArgumentException();
         };
 
