@@ -93,17 +93,46 @@ class CalculatorTest {
     @Test
     @DisplayName("should display result after multiplying two positive numbers")
     void testPositiveMultiplication() {
-         Calculator calc = new Calculator();
+        Calculator calc = new Calculator();
 
-         calc.pressDigitKey(4);
-         calc.pressBinaryOperationKey("x");
-         calc.pressDigitKey(4);
-         calc.pressEqualsKey();
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
 
-         String expected = "16";
-         String actual = calc.readScreen();
+        String expected = "16";
+        String actual = calc.readScreen();
 
-         assertEquals(expected, actual);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should display Error when taking square root of a negative number")
+    void testRootOfNegative() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(9);
+        calc.pressUnaryOperationKey("+/-");
+        calc.pressUnaryOperationKey("√");
+
+        String expected = "Error";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test
+    @DisplayName("should chain multiple additions without pressing equals")
+    void testChainAddition() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+"); 
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "15";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
     }
 }
-
