@@ -99,6 +99,34 @@ class CalculatorTest {
         assertEquals("-5", calc.readScreen());
     }
 
+    /**
+     * Prüft, ob der Taschenrechner beim Kehrwert von 0
+     * statt eines ungültigen Werts "Error" anzeigt.
+     */
+    @Test
+    void shouldShowErrorForInverseOfZero(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("1/x");
+        assertEquals("Error", calc.readScreen());
+    }
+
+    /**
+     * Prüft, ob bei einmaligem Löschen nur die aktuelle Eingabe
+     * entfernt wird und die bereits gewählte Rechenoperation erhalten bleibt.
+     * Erwartet wird: 5 + 3, dann Clear, dann 2, ergibt 7.
+     */
+    @Test
+    void shouldKeepOperationAfterOneClear() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressClearKey();
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+        assertEquals("7", calc.readScreen());
+    }
 
 
     //TODO hier weitere Tests erstellen
