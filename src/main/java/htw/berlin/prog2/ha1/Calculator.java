@@ -105,6 +105,10 @@ public class Calculator {
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
     public void pressNegativeKey() {
+        //wenn eine 0 eingegeben wird, mach sie nicht negativ
+
+        if(screen.equals("0")) return;
+
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
     }
 
@@ -118,6 +122,11 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
+
+        //Falls keine Operation ausgewählt wurde, bleibt der Bildschirm unverändert.- if Bedingung ergänzt
+
+        if(latestOperation.equals("")) return;
+
         var result = switch(latestOperation) {
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
