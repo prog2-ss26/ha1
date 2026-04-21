@@ -128,7 +128,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should apply a comma to 0 and add numbers to the right of it)
+    @DisplayName("should apply a comma to 0 and add numbers to the right of it")
     void testDot() {
         Calculator calc = new Calculator();
 
