@@ -14,6 +14,13 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean userPressedClear = false;
+
+    private double lastOperand = 0;
+
+    private boolean userPressedEquals = false;
+
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -45,9 +52,15 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(userPressedClear) {
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+            userPressedClear = false;
+        } else {
+            screen = "0";
+            userPressedClear = true;
+        }
     }
 
     /**
@@ -118,14 +131,23 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
-        };
+            double currentResult = Double.parseDouble(screen);
+
+            if(!userPressedEquals) {
+                lastOperand = currentResult;                        // Diese Logik habe ich mir von KI erklären lassen
+            }
+        var result = switch (latestOperation) {
+                case "+" -> latestValue + lastOperand;
+                case "-" -> latestValue - lastOperand;
+                case "x" -> latestValue * lastOperand;
+                case "/" -> latestValue / lastOperand;
+                default -> throw new IllegalArgumentException();
+                };
+
         screen = Double.toString(result);
+        latestValue = result;
+        userPressedEquals = true;
+
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
