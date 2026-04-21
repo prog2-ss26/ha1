@@ -89,6 +89,75 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("should display the result after multiplying two numbers")
+    void testMultiplikation(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(6);
+        calc.pressEqualsKey();
+
+        String expected = "24";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+
+    @Test
+    @DisplayName("should add operand again every time equals is pressed")
+    void testMultipleBinary(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+        calc.pressEqualsKey();
+
+        String expected = "13";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+
+
+    }
+    /** @Test
+     * @DisplayName("Should do the order of operations correctly: first multiply then add")
+     * void testOperationOrder(){
+     *   Calculator calc = new Calculator();
+     *  calc.pressDigitKey(1);
+     *  calc.pressBinaryOperationKey("+");
+     *  calc.pressDigitKey(3);
+     *  calc.pressBinaryOperationKey("x");
+     *  calc.pressDigitKey(4);
+     * calc.pressEqualsKey();
+     *
+     *    String expected = "13";
+     *    String actual = calc.readScreen();
+     *    assertEquals(expected, actual);
+     *
+     *   }
+     */
+
+    //von Diana Kraus :)
+    @Test
+    @DisplayName("should do the operation correctly when we start with a negative number")
+    void testNegativeStart(){
+        Calculator calc = new Calculator();
+        calc.pressNegativeKey();
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+        String expected = "-6";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
 }
+
+
+
+
 
