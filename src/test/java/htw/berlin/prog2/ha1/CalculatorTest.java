@@ -121,7 +121,24 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-    
 
+
+    @Test
+    @DisplayName("should repeat last operation when equals is pressed multiple times")
+    void testEqualsRepeatsLastOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        calc.pressEqualsKey();
+
+        String expected = "13";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
 }
 
