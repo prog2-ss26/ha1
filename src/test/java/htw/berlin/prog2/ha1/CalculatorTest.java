@@ -90,5 +90,19 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("should display first digit instead of 0")
+    void testFirstDigitReplacesZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+
+        String expected = "7";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
 }
 
