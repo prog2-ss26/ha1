@@ -90,5 +90,75 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should display result after multiplying two multi-digit numbers")
+    void testPositiveMultiplication() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(5);
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "3025";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+    /*
+    @Test
+    @DisplayName("should allow to subtract a percentage with a positive number")
+    void testPositiveNumberSubstractPercentage() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(9);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(5);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("%");
+
+        String expected = "4.5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+     */
+    @Test
+    @DisplayName("should do nothing when equal was pressed without any previous operation")
+    void testNoOperationBeforeEquals() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(6);
+        calc.pressEqualsKey();
+
+        String expected = "6";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test
+    @DisplayName("ClearKey should set screen to zero after pressing once and delete firstValue and latestOperation pressing a second time")
+    void testClearKey() {
+
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(6);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(8);
+
+        calc.pressClearKey();
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "8";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
 }
+
 
