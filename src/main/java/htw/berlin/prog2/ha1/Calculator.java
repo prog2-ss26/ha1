@@ -14,7 +14,6 @@ public class Calculator {
 
     private String latestOperation = "";
 
-    private boolean clearKey = false;
 
     /**
      * @return den aktuellen Bildschirminhalt als String
@@ -47,6 +46,7 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
+         boolean clearKey = false;
           //  if(!clearKey) {
            //     screen = "0";
             //    clearKey = true;
