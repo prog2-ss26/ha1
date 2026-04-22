@@ -3,7 +3,7 @@ package htw.berlin.prog2.ha1;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Retro calculator")
 class CalculatorTest {
@@ -25,7 +25,7 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-
+// Hier ist mein erste Test
     @Test
     @DisplayName("should display result after getting the square root of two")
     void testSquareRoot() {
@@ -88,7 +88,57 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+// Teilaufgabe 1
+    @Test
+    @DisplayName("should display a negative number")
+    void testshowNegativeNumber(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressNegativeKey();
 
-    //TODO hier weitere Tests erstellen
+        String expected = "-5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+    //Teilaufgabe 2/3
+    @Test
+    @DisplayName("Should display the latest value without anny operation on the screen")
+    void testshowLatestValue(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+
+        String expected= "5";
+        String actual= calc.readScreen();
+
+        assertEquals(expected,actual);
+
+     }
+
+    @Test
+    @DisplayName("should keep memory after first clear")
+    void testCalculatorMemory(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(7);
+        calc.pressBinaryOperationKey("+");
+        calc.pressClearKey();
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "10";
+        String  actual = calc.readScreen();
+        assertEquals(expected, actual);
+
+
+
+
+
+    }
+
+
 }
 
