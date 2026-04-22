@@ -14,6 +14,8 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean isNewEntry = false;
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -60,8 +62,12 @@ public class Calculator {
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
     public void pressBinaryOperationKey(String operation)  {
-        latestValue = Double.parseDouble(screen);
+        if (!latestOperation.isEmpty()) {
+            pressEqualsKey();
+        }
+            latestValue = Double.parseDouble(screen);
         latestOperation = operation;
+        isNewEntry= true;
     }
 
     /**
@@ -94,8 +100,16 @@ public class Calculator {
      * Beim zweimaligem Drücken, oder wenn bereits ein Trennzeichen angezeigt wird, passiert nichts.
      */
     public void pressDotKey() {
-        if(!screen.contains(".")) screen = screen + ".";
+        if (isNewEntry) {
+            screen = "0.";
+            isNewEntry= false;
+        }
+        /** Ansonsten: Punkt nur hinzufügen, wenn noch keiner da ist (Standardverhalten)*/
+        else if (!screen.contains(".")) {
+            screen = screen + ".";
+        }
     }
+
 
     /**
      * Empfängt den Befehl der gedrückten Vorzeichenumkehrstaste ("+/-").
