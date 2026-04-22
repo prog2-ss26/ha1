@@ -91,7 +91,7 @@ class CalculatorTest {
 
     //TODO hier weitere Tests erstellen
 
-    // eins plus eins ist zwei
+
     @Test
     @DisplayName("should test if two numbers multiplied work")
     void testMultiplyPositiveNumber() {
@@ -107,5 +107,27 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
+    //zwei mal gleich drücken rechnet weiter
+
+    @Test
+    @DisplayName("should not allow double equal button ad continue")
+       void testDoubleEqualCalculation() {
+            Calculator calc = new Calculator();
+            calc.pressDigitKey(1);
+            calc.pressDigitKey(4);
+            calc.pressBinaryOperationKey("+");
+            calc.pressDigitKey(2);
+            calc.pressEqualsKey();
+            calc.pressEqualsKey();
+
+            String expected = "16";
+            String actual = calc.readScreen();
+
+            assertEquals(expected, actual);
+        }
+
+
+
+
 }
 
