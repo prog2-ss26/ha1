@@ -139,7 +139,19 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
 }
+@Test
+    @DisplayName("Press clear one time should remove one digit")
+    void testpressClearOneTimes(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(9);
+        calc.pressDigitKey(4);
+        calc.pressClearKey();
 
+        String expected = "19";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
 
 
 
