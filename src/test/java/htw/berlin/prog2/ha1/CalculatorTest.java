@@ -9,6 +9,25 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class CalculatorTest {
 
     @Test
+    @DisplayName ("test regular input 12345")
+    void  testRegularInput(){
+        //Testfall einrichten
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(3);
+        calc.pressDigitKey(4);
+        calc.pressDigitKey(5);
+
+        //erwartetes Ergebnis
+        String expected = "12345";
+        String actual = calc.readScreen();
+
+        //vergleicht ob test erfolgreich ist
+        assertEquals(expected, actual);
+    }
+
+    @Test
     @DisplayName("should display result after adding two positive multi-digit numbers")
     void testPositiveAddition() {
         Calculator calc = new Calculator();
@@ -90,5 +109,40 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
-}
 
+    //Fehler 1
+    @Test
+    @DisplayName ("should not allow division by 0 with 1/x function")
+    void testDivisonByZeroWithOneOverX() {
+        Calculator calc = new Calculator();
+
+        //einrichten Testfall
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("1/x");
+
+        //actual vs expected
+        String expected = "Error";
+        String actual = calc.readScreen();
+
+        //testen
+        assertEquals(expected, actual);
+    }
+
+    //Fehler 2
+    @Test
+    void multiplicationResultEndsWithZero() {
+        Calculator calculator = new Calculator();
+        calculator.pressDigitKey(2);
+        calculator.pressBinaryOperationKey("x");
+        calculator.pressDigitKey(5);
+        calculator.pressEqualsKey();
+
+        calculator.pressUnaryOperationKey("1/x");
+        calculator.pressUnaryOperationKey("1/x");
+
+        String expected = "10";
+        String actual = calculator.readScreen();
+        assertEquals(expected, actual);
+    }
+
+}
