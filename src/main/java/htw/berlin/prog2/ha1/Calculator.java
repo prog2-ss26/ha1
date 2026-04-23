@@ -14,6 +14,15 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean lastClearScreenonly = false;
+    private boolean startNewNumber = true;
+    private double lastOperand = 0.0;
+    private boolean hasLastOperand = false;
+    public static void main(String[] args) {
+    Calculator calc = new Calculator();
+    System.out.println("Calculator initialized. Screen: " + calc.readScreen());
+    }
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -45,10 +54,21 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
-    }
+      if (!screen.equals("0") && !lastClearScreenonly) {
+    screen = "0";
+    lastClearScreenonly = true;
+} else {
+    // zweites drücken kompletter reset
+    screen = "0";
+    latestOperation = "";
+    latestValue = 0.0;
+
+    lastOperand = 0.0;        
+    hasLastOperand = false;  
+
+    lastClearScreenonly = false;
+    startNewNumber = false;}
+}
 
     /**
      * Empfängt den Wert einer gedrückten binären Operationstaste, also eine der vier Operationen
@@ -123,6 +143,7 @@ public class Calculator {
             case "-" -> latestValue - Double.parseDouble(screen);
             case "x" -> latestValue * Double.parseDouble(screen);
             case "/" -> latestValue / Double.parseDouble(screen);
+            case ""  -> latestValue = Double.parseDouble(screen);
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
@@ -130,4 +151,5 @@ public class Calculator {
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
     }
+
 }
