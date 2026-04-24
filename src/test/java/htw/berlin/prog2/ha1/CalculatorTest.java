@@ -112,8 +112,8 @@ class CalculatorTest {
     }
 
     /**
-     * Prüft, ob bei einmaligem Löschen nur die aktuelle Eingabe
-     * entfernt wird und die bereits gewählte Rechenoperation erhalten bleibt.
+     * Prüft, ob bei einmaligem Löschen nur die aktuelle Eingabe entfernt wird
+     * und die bereits gewählte Rechenoperation erhalten bleibt.
      * Erwartet wird: 5 + 3, dann Clear, dann 2, ergibt 7.
      */
     @Test
