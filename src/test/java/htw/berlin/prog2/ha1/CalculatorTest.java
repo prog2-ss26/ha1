@@ -90,5 +90,52 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should show zero after a number is multiplied by zero")
+    void multiplyZero(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+
+        String expected = "0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("C should only delete 1 the last number so the screen should show 3")
+
+    void testClearKey(){
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(9);
+        calc.pressClearKey();
+
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "3";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test
+    @DisplayName("should place a decimal number after the operation")
+    void dotKeyTest(){
+        Calculator c = new Calculator();
+        c.pressDigitKey(1);
+        c.pressBinaryOperationKey("+");
+        c.pressDigitKey(0);
+        c.pressDotKey();
+        c.pressDigitKey(2);
+
+        String actual = c.readScreen();
+        assertEquals("0.2", actual);
+    }
 }
 
