@@ -87,8 +87,37 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
+@Test
+@DisplayName("should change the sign from positive to negative")
+    void firstGreenTest() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressNegativeKey();
 
+        assertEquals("-1",calc.readScreen());
+}
+@Test
+    @DisplayName("should not exist a -0")
+    void firstRedTest() {
+        Calculator calc = new Calculator();
 
-    //TODO hier weitere Tests erstellen
+        calc.pressNegativeKey();
+
+        assertEquals("0" , calc.readScreen());
+}
+
+@Test
+    @DisplayName("the clearkey should not clear all saved digitkeys.")
+    void secondRedTest() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(1);
+        calc.pressClearKey();
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        assertEquals("3", calc.readScreen());
+}
 }
 
