@@ -116,4 +116,19 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    @DisplayName("should not allow more than 10 digits on display")
+    void testMaxDigits() {
+        Calculator calc = new Calculator();
+
+        for (int i = 0; i < 11; i++) {
+            calc.pressDigitKey(1);
+        }
+
+        String expected = "111111111";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
 }
