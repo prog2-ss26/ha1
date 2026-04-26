@@ -1,9 +1,8 @@
 package htw.berlin.prog2.ha1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName("Retro calculator")
 class CalculatorTest {
@@ -88,7 +87,48 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test 
+    @DisplayName("should display entered number after pressing digit keys")
+    void testEnteredNumber() {
+        Calculator calc = new Calculator();
 
-    //TODO hier weitere Tests erstellen
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(3);
+
+        String expected = "123";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should display error when calculating inverse of zero")
+    void testInverseOfZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("1/x");
+
+        String expected = "Error";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should not allow more than 9 digits on display")
+    void testMaxDigits() {
+        Calculator calc = new Calculator();
+
+        for (int i = 0; i < 11; i++) {
+            calc.pressDigitKey(1);
+        }
+
+        String expected = "111111111";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
 }
-
