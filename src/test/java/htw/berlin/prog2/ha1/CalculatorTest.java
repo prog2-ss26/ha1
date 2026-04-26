@@ -117,7 +117,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should not allow more than 10 digits on display")
+    @DisplayName("should not allow more than 9 digits on display")
     void testMaxDigits() {
         Calculator calc = new Calculator();
 
