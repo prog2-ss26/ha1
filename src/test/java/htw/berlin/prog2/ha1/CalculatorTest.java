@@ -107,7 +107,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should keep screen unchanged when pressing equals without an operataion")
+    @DisplayName("should keep screen unchanged when pressing equals without an operation")
     void testEqualsWithoutOperationDoesNothing() {
         Calculator calc = new Calculator();
 
@@ -116,6 +116,24 @@ class CalculatorTest {
 
 
         String expected = "2";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test
+    @DisplayName("should clear only current entry on first clear key press")
+    void testClearKeyClearsOnlyCurrentEntryFirst() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(9);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressClearKey();
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+
+        String expected = "13";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
