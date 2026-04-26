@@ -7,7 +7,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName("Retro calculator")
 class CalculatorTest {
+@Test
+@DisplayName("test regular input 12345")
+void testRegularInput() {
+    Calculator calc = new Calculator();
+    calc.pressDigitKey(1);
+    calc.pressDigitKey(2);
+    calc.pressDigitKey(3);
+    calc.pressDigitKey(4);
+    calc.pressDigitKey(5);
+    String expected = "12345";
+    String actual = calc.readScreen();
 
+    assertEquals(expected, actual);
+    }
     @Test
     @DisplayName("should display result after adding two positive multi-digit numbers")
     void testPositiveAddition() {
@@ -90,5 +103,52 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should toggle sign of a positive number when pressing +/-")
+    void testNegativeKeyTogglesSign() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(7);
+        calc.pressNegativeKey();
+
+        String expected = "-7";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should keep stored operation after single press of C key")
+    void testClearKeyFirstPressKeepsOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressClearKey();
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "10";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test
+    @DisplayName("should repeat last operation with last operand when pressing equals multiple x")
+    void testEqualsKeyRepeatedPress() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();   // 2 + 3 = 5
+        calc.pressEqualsKey();   // 5 + 3 = 8
+        calc.pressEqualsKey();   // 8 + 3 = 11
+
+        String expected = "11";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
 }
 
