@@ -123,7 +123,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should diplay a  decimal number between 0 and 1")
+    @DisplayName("should display a  decimal number between 0 and 1")
     void testDecimalNumber(){
         Calculator calc = new Calculator();
 

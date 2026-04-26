@@ -14,6 +14,7 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean startNewNumber = true;
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -31,7 +32,13 @@ public class Calculator {
     public void pressDigitKey(int digit) {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
-        if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
+        if(startNewNumber){
+            screen = "";
+            startNewNumber = false;
+        }
+        if(screen.equals("0")
+                //|| latestValue == Double.parseDouble(screen)
+        ) screen = "";
 
         screen = screen + digit;
     }
@@ -62,6 +69,7 @@ public class Calculator {
     public void pressBinaryOperationKey(String operation)  {
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
+        startNewNumber = true;
     }
 
     /**
@@ -94,7 +102,14 @@ public class Calculator {
      * Beim zweimaligem Drücken, oder wenn bereits ein Trennzeichen angezeigt wird, passiert nichts.
      */
     public void pressDotKey() {
-        if(!screen.contains(".")) screen = screen + ".";
+        //if(!screen.contains(".")) screen = screen + ".";
+        if(startNewNumber){
+            screen = "0.";
+            startNewNumber = false;
+            return;
+        }else if(!screen.contains(".")) {
+            screen = screen + ".";
+        }
     }
 
     /**
@@ -105,7 +120,13 @@ public class Calculator {
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
     public void pressNegativeKey() {
+        if(startNewNumber){
+            screen = "-0";
+            startNewNumber = false;
+            return;
+        }
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
+
     }
 
     /**
