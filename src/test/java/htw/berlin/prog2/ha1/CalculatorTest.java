@@ -89,6 +89,59 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+    //Teilaufgabe 1
+    @Test
+    @DisplayName("should toggle sign of a number")
+    void testNegativeToggle() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressNegativeKey();
+
+        String expected = "-5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    //Teilaufgabe 2 | Erster Test
+
+    @Test
+    @DisplayName("should only clear screen on first clear press")
+    void testClearKeySinglePress() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+
+        calc.pressClearKey(); // sollte NUR Bildschirm löschen
+
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "7"; // 5 + 2
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    //Teilaufgabe 2 | Zweiter Test
+
+    @Test
+    @DisplayName("should do nothing when equals is pressed without operation")
+    void testEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(9);
+        calc.pressEqualsKey(); // keine Operation vorher
+
+        String expected = "9";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
 }
 
