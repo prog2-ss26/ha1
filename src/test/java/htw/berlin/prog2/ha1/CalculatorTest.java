@@ -125,15 +125,15 @@ class CalculatorTest {
     void testClearKeyClearsOnlyCurrentEntryFirst() {
         Calculator calc = new Calculator();
 
-        calc.pressDigitKey(9);
-        calc.pressBinaryOperationKey("+");
-        calc.pressDigitKey(2);
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(3);
         calc.pressClearKey();
-        calc.pressDigitKey(4);
+        calc.pressDigitKey(5);
         calc.pressEqualsKey();
 
 
-        String expected = "13";
+        String expected = "3";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
