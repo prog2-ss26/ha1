@@ -1,9 +1,8 @@
 package htw.berlin.prog2.ha1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName("Retro calculator")
 class CalculatorTest {
@@ -89,6 +88,51 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+   @Test
+   @DisplayName("soll bei Gleich ohne Operation nichts verändern")
+   void testEqualsWithoutOperation(){
+    Calculator calc = new Calculator();
+
+    calc.pressDigitKey(5);
+    calc.pressEqualsKey();
+
+    String expected = "5";
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual);
+   }
+
+   @Test
+   @DisplayName("c soll nur aktuelle Eingabe löschen")
+   void testPressClearKey(){
+    Calculator calc = new Calculator();
+
+
+    calc.pressDigitKey(8);
+    calc.pressBinaryOperationKey("+");
+    calc.pressDigitKey(2);
+    calc.pressClearKey();
+    calc.pressEqualsKey();
+
+    String expected = "8";
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual);
+   }
+
+   @Test
+   @DisplayName("soll Vorzeichen zweimal umkehren")
+   void testToggleNegative(){
+    Calculator calc = new Calculator();
+
+    calc.pressDigitKey(7);
+    calc.pressNegativeKey();
+    calc.pressNegativeKey();
+
+    String expected = "7";
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual);
+   }
 }
 
