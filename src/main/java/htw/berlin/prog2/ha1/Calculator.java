@@ -14,6 +14,8 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean firstClear = true;
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -34,6 +36,8 @@ public class Calculator {
         if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
 
         screen = screen + digit;
+
+        firstClear = true;
     }
 
     /**
@@ -45,9 +49,15 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(firstClear) {
+            screen = "0";
+            firstClear = false;
+        } else {
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+            firstClear = true;
+        }
     }
 
     /**
@@ -118,6 +128,9 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
+
+        if(latestOperation.equals("")) return;
+
         var result = switch(latestOperation) {
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
