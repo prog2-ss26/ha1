@@ -14,6 +14,9 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    // Teilaufgabe 3a | Neues Attribut
+    private boolean clearPressedOnce = false;
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -44,11 +47,28 @@ public class Calculator {
      * Werte sowie der aktuelle Operationsmodus zurückgesetzt, so dass der Rechner wieder
      * im Ursprungszustand ist.
      */
+
+    //Teilaufgabe 3b | Erster Bugfix
+
+    public void pressClearKey() {
+        if (!clearPressedOnce) {
+            screen = "0";
+            clearPressedOnce = true;
+        } else {
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+            clearPressedOnce = false;
+        }
+    }
+
+    /**
     public void pressClearKey() {
         screen = "0";
         latestOperation = "";
         latestValue = 0.0;
     }
+    */
 
     /**
      * Empfängt den Wert einer gedrückten binären Operationstaste, also eine der vier Operationen
@@ -117,7 +137,13 @@ public class Calculator {
      * Operation (ggf. inklusive letztem Operand) erneut auf den aktuellen Bildschirminhalt angewandt
      * und das Ergebnis direkt angezeigt.
      */
+
+    // Teilaufgabe 3c | Zweiter Bugfix
+
     public void pressEqualsKey() {
+
+        if (latestOperation.equals("")) return; // Ergaenzung
+
         var result = switch(latestOperation) {
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
