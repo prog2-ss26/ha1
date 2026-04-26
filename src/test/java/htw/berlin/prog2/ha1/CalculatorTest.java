@@ -90,5 +90,38 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    void percentOf50Is0Point5() {
+        Calculator calculator = new Calculator();
+
+        calculator.pressDigitKey(5);
+        calculator.pressDigitKey(0);
+        calculator.pressUnaryOperationKey("%");
+
+        assertEquals("0.5", calculator.readScreen());
+    }
+    @Test
+    void equalsWithoutPreviousOperationDoesNothing() {
+        Calculator calculator = new Calculator();
+
+        calculator.pressDigitKey(7);
+        calculator.pressEqualsKey();
+
+        assertEquals("7", calculator.readScreen());
+    }
+    @Test
+    void firstClearOnlyClearsCurrentEntryButKeepsPendingOperation() {
+        Calculator calculator = new Calculator();
+
+        calculator.pressDigitKey(7);
+        calculator.pressBinaryOperationKey("+");
+        calculator.pressDigitKey(3);
+
+        calculator.pressClearKey();   // nur aktuelle Eingabe löschen
+        calculator.pressDigitKey(2);
+        calculator.pressEqualsKey();
+
+        assertEquals("9", calculator.readScreen());
+    }
 }
 
