@@ -88,7 +88,20 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    @DisplayName("should calculate percentage")
+    void testPercentage() {
+        Calculator calc = new Calculator();
 
-    //TODO hier weitere Tests erstellen
-}
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(3);
+        calc.pressUnaryOperationKey("%");
+
+        String expected = "0.13";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
 
