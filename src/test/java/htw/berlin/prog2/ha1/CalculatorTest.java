@@ -89,6 +89,32 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+    @Test
+    void testDecimalNumber() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(3);
+        calc.pressDotKey();
+        calc.pressDigitKey(5);
+        assertEquals("3.5", calc.readScreen());
+    }
+
+    @Test
+    void testEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+        assertEquals("5", calc.readScreen());
+    }
+
+    @Test
+    void testNewNumberAfterEquals() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+        calc.pressDigitKey(2);
+        assertEquals("2", calc.readScreen());
+    }
 }
 
