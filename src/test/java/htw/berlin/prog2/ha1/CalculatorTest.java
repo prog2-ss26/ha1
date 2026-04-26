@@ -90,5 +90,80 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+
+    // Teilaufgabe 2
+
+
+    @Test
+    @DisplayName("should display result after adding two negative numbers")
+    void testNegativeAddition(){
+        Calculator calc = new Calculator();
+
+        calc.pressNegativeKey();
+        calc.pressDigitKey(2);
+        calc.pressNegativeKey();
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "-4";
+        String actual   = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+
+    }
+
+    
+    //Teilaufgabe 3
+
+
+
+@Test
+@DisplayName("should clear the internal state after pressing clear")
+void testClearState() {
+    Calculator calc = new Calculator();
+
+    // Erste Rechnung
+    calc.pressDigitKey(5);
+    calc.pressBinaryOperationKey("+");
+    calc.pressDigitKey(5);
+    calc.pressEqualsKey(); // Ergebnis ist 10
+
+    // Rechner löschen
+    calc.pressClearKey(); // Hier liegt vermutlich der Fehler
+
+    // Neue Rechnung
+    calc.pressDigitKey(5);
+    calc.pressBinaryOperationKey("+");
+
+    String expected = "5"; 
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual); 
+    // Dieser Test wird ROT, weil dein Rechner "15" statt "5" liefert.
+}
+
+
+
+@Test
+    @DisplayName("should display Error when dividing by zero")
+    void testDivisionBy0() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("/");
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+
+        String expected = "Error";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
+
+
 }
 

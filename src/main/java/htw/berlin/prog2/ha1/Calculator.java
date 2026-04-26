@@ -117,17 +117,65 @@ public class Calculator {
      * Operation (ggf. inklusive letztem Operand) erneut auf den aktuellen Bildschirminhalt angewandt
      * und das Ergebnis direkt angezeigt.
      */
+
+
+    /**
+     * Neuer JavaDoc
+     * Empfängt den Befehl der gedrückten "="-Taste.
+     * Wurde zuvor keine Operationstaste gedrückt, passiert nichts.
+     * Wurde zuvor eine binäre Operationstaste gedrückt und zwei Operanden eingegeben, wird das
+     * Ergebnis der Operation angezeigt. **Falls hierbei eine Division durch Null auftritt 
+     * oder das Ergebnis mathematisch nicht definiert ist (unendlich), wird "Error" angezeigt.**
+     * Wird die Taste weitere Male gedrückt (ohne andere Tasten dazwischen), so wird die letzte
+     * Operation (ggf. inklusive letztem Operand) erneut auf den aktuellen Bildschirminhalt angewandt
+     * und das Ergebnis direkt angezeigt.
+     */
+
+    
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
-        };
-        screen = Double.toString(result);
-        if(screen.equals("Infinity")) screen = "Error";
-        if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
-        if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+    // Falls noch gar keine Operation gewählt wurde, tun wir nichts
+    if (latestOperation == null || latestOperation.isEmpty()) {
+        return;
+    }
+
+    // Hier wird die Variable erstellt, die dir aktuell fehlt:
+    double secondValue = Double.parseDouble(screen);
+    double result = 0;
+
+    switch (latestOperation) {
+        case "+" -> result = latestValue + secondValue;
+        case "-" -> result = latestValue - secondValue;
+        case "x" -> result = latestValue * secondValue;
+        case "/" -> {
+            if (secondValue == 0) {
+                screen = "Error";
+                return; // Beendet die Methode sofort
+            }
+            result = latestValue / secondValue;
+        }
+        default -> throw new IllegalArgumentException();
+    }
+
+    // Ergebnis in String umwandeln
+    screen = Double.toString(result);
+
+    // Formatierung für die Tests
+    if (screen.equals("Infinity") || screen.equals("NaN")) {
+        screen = "Error";
+    }
+    
+    // Entfernt das .0 bei Ganzzahlen (wichtig für die Tests!)
+    if (screen.endsWith(".0")) {
+        screen = screen.substring(0, screen.length() - 2);
+    }
+    
+    // Kürzt zu lange Zahlen (Überlaufschutz)
+    if (screen.contains(".") && screen.length() > 11) {
+        screen = screen.substring(0, 11);
     }
 }
+       
+
+
+    }
+
