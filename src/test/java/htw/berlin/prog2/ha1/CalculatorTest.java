@@ -116,6 +116,7 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
+
     @Test
     @DisplayName("should display error when dividing 1 by zero")
     void testOneDividedByZero() {
