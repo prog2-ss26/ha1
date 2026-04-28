@@ -88,6 +88,50 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    @DisplayName("should display result after multiplying two numbers")
+    void testMultiplication() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "15";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should display whole number when square root result is integer")
+    void testSquareRootOfPerfectSquare() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(9);
+        calc.pressUnaryOperationKey("√");
+
+        String expected = "3";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual); //actual ist "3.0", daher Fehlschlag
+    }
+
+    @Test
+    @DisplayName("should do nothing when eqquals is pressed without an operation")
+    void testEqualsWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey(); //ohne Operation
+
+        String expected = "5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual); 
+    }
+
 
     //TODO hier weitere Tests erstellen
 }
