@@ -44,10 +44,19 @@ public class Calculator {
      * Werte sowie der aktuelle Operationsmodus zurückgesetzt, so dass der Rechner wieder
      * im Ursprungszustand ist.
      */
+
+    private boolean clearPressedOnce = false;
+
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(!clearPressedOnce){
+            screen = "0";
+            clearPressedOnce = true;
+        } else {
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+            clearPressedOnce = false;
+        }
     }
 
     /**
@@ -77,7 +86,13 @@ public class Calculator {
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
             case "%" -> Double.parseDouble(screen) / 100;
-            case "1/x" -> 1 / Double.parseDouble(screen);
+            case "1/x" -> {                                     //Bugfix 1. failed test
+                if(Double.parseDouble(screen) == 0){
+                    yield Double.NaN;
+                } else {
+                    yield 1 / Double.parseDouble(screen);
+                }
+            }
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
